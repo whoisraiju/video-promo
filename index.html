@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Promotion | whoisraiju</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin: 40px 0 24px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 28px;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .card ul li {
+      margin-bottom: 8px;
+      color: #e2e8f0;
+    }
+
+    .card ul li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: bold;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .terms {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 28px;
+      border: 1px solid #334155;
+      margin-top: 20px;
+    }
+
+    .terms ul {
+      padding-left: 20px;
+      color: #cbd5e1;
+    }
+
+    .terms li {
+      margin-bottom: 10px;
+    }
+
+    .contact {
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 20px 0 40px;
+      border-top: 1px solid #1e293b;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Video Promotion by whoisraiju</h1>
+      <p>Professionelle Promotion für deine Songs, Produkte, Kanäle oder Projekte – schnell, transparent und mit echter Reichweite.</p>
+    </header>
+
+    <section id="preise">
+      <h2>Promotion-Pakete & Preise</h2>
+      <div class="pricing-grid">
+        <div class="card">
+          <div>
+            <h3>Basic Promo</h3>
+            <div class="price">15 €</div>
+            <ul>
+              <li>1x Story-Post (24 Stunden)</li>
+              <li>Verlinkung deines Profils/Links</li>
+              <li>Kurzer Call-to-Action</li>
+            </ul>
+          </div>
+          <a href="#kontakt" class="btn">Jetzt anfragen</a>
+        </div>
+
+        <div class="card featured">
+          <div>
+            <h3>Standard Promo</h3>
+            <div class="price">35 €</div>
+            <ul>
+              <li>1x Feed-Video / Reel / TikTok</li>
+              <li>1x Story-Repush (24 Stunden)</li>
+              <li>Markierung & Link in der Bio (24h)</li>
+              <li>Upload innerhalb von 48 Stunden</li>
+            </ul>
+          </div>
+          <a href="#kontakt" class="btn">Beliebtestes Paket</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Premium Paket</h3>
+            <div class="price">60 €</div>
+            <ul>
+              <li>2x Feed-Videos / Reels / TikToks</li>
+              <li>3x Story-Posts an verschiedenen Tagen</li>
+              <li>Link in der Bio für 7 Tage</li>
+              <li>Individuelle Anpassung an deine Zielgruppe</li>
+            </ul>
+          </div>
+          <a href="#kontakt" class="btn">Jetzt anfragen</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="bedingungen">
+      <h2>Bedingungen & Ablauf</h2>
+      <div class="terms">
+        <ul>
+          <li><strong>Bezahlung:</strong> Die Zahlung erfolgt im Voraus (z. B. per PayPal oder Überweisung). Erst nach Zahlungseingang wird die Promotion gestartet.</li>
+          <li><strong>Material:</strong> Du stellst das fertige Video/Bild sowie deinen gewünschten Text und Link bereit (oder wir stimmen es vorher ab).</li>
+          <li><strong>Inhalte:</strong> Keine illegalen, betrügerischen oder beleidigenden Inhalte. Ich behalte mir vor, Anfragen ohne Angabe von Gründen abzulehnen.</li>
+          <li><strong>Reichweite:</strong> Die genannten Formate werden wie vereinbart veröffentlicht. Eine bestimmte Anzahl an Klicks, Followern oder Verkäufen kann jedoch nicht garantiert werden.</li>
+          <li><strong>Rückerstattung:</strong> Sobald die Promotion veröffentlicht wurde, ist eine Rückerstattung ausgeschlossen.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="kontakt" class="contact">
+      <h2>Bereit für deine Promo?</h2>
+      <p style="color: var(--muted); margin-bottom: 20px;">Schreib mir einfach eine Nachricht mit deinem gewünschten Paket.</p>
+      <!-- Hier deinen echten Link eintragen, z.B. mailto:deine@email.de oder https://instagram.com/deinname -->
+      <a href="mailto:deine-email@beispiel.de" class="btn">Per E-Mail anfragen</a>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 whoisraiju – Alle Rechte vorbehalten.</p>
+    </footer>
+  </div>
+
+</body>
+</html>
