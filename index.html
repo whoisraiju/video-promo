@@ -1,237 +1,593 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Video Promotion | whoisraiju</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WHOISRAIJU // VIDEO PROMOTION</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
+      --bg: #f4f4f2;
+      --paper: #ffffff;
+      --ink: #0a0a0a;
+      --muted: #4a4a4a;
+      --border: 2.5px solid #0a0a0a;
+      --shadow: 6px 6px 0px #0a0a0a;
+      --shadow-sm: 4px 4px 0px #0a0a0a;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
       background-color: var(--bg);
-      color: var(--text);
+      background-image: radial-gradient(rgba(10, 10, 10, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
-      padding: 20px;
+      overflow-x: hidden;
     }
 
-    .container {
-      max-width: 960px;
+    /* Sticky Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--paper);
+      border-bottom: var(--border);
+      padding: 14px 24px;
+    }
+
+    .nav-inner {
+      max-width: 1040px;
       margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
     }
 
+    .brand {
+      font-weight: 900;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--ink);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
     header {
+      padding: 72px 0 56px;
       text-align: center;
-      padding: 60px 20px 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      margin-bottom: 20px;
     }
 
     header h1 {
-      font-size: 2.5rem;
-      margin-bottom: 12px;
-      color: var(--accent);
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
     }
 
     header p {
-      color: var(--muted);
       font-size: 1.1rem;
-      max-width: 600px;
-      margin: 0 auto;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 30px;
+      font-weight: 500;
     }
 
-    h2 {
-      text-align: center;
-      font-size: 1.8rem;
-      margin: 40px 0 24px;
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 13px 26px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: var(--border);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #0a0a0a;
+    }
+
+    .btn-primary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #0a0a0a;
+    }
+
+    .btn-outline {
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: var(--paper);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #0a0a0a;
+    }
+
+    /* Section Titles */
+    section {
+      padding: 54px 0;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .section-line {
+      height: 3px;
+      background: var(--ink);
+      flex: 1;
+    }
+
+    /* Notice Strip */
+    .notice-bar {
+      background: var(--paper);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .notice-bar strong {
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Pricing Grid */
     .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 10px 10px 0px #0a0a0a;
+    }
+
+    .card.featured {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .tag-popular {
+      position: absolute;
+      top: -14px;
+      right: 18px;
+      background: var(--paper);
+      color: var(--ink);
+      border: var(--border);
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .price {
+      font-size: 2.6rem;
+      font-weight: 900;
+      margin-bottom: 18px;
+      line-height: 1.1;
+    }
+
+    .price span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0.75;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-bottom: 26px;
+    }
+
+    .card ul li {
+      margin-bottom: 10px;
+      padding-left: 20px;
+      position: relative;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .card ul li::before {
+      content: "■";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 0.75rem;
+      line-height: 1.9;
+    }
+
+    .card.featured .btn {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+      box-shadow: 4px 4px 0px #525252;
+    }
+
+    .card.featured .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #737373;
+    }
+
+    /* Terms Grid (Manga Panels) */
+    .terms-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
     }
 
-    .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 28px;
-      border: 1px solid #334155;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .panel {
+      background: var(--paper);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card.featured {
-      border-color: var(--accent);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+    .panel:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #0a0a0a;
     }
 
-    .card h3 {
-      font-size: 1.3rem;
-      margin-bottom: 8px;
+    .panel-num {
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: var(--muted);
     }
 
-    .price {
-      font-size: 2rem;
-      font-weight: bold;
-      color: var(--accent);
-      margin-bottom: 16px;
-    }
-
-    .card ul {
-      list-style: none;
-      margin-bottom: 24px;
-    }
-
-    .card ul li {
-      margin-bottom: 8px;
-      color: #e2e8f0;
-    }
-
-    .card ul li::before {
-      content: "✓ ";
-      color: var(--accent);
-      font-weight: bold;
-    }
-
-    .btn {
-      display: inline-block;
-      text-align: center;
-      background: var(--accent);
-      color: #0f172a;
-      font-weight: bold;
-      padding: 12px 20px;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-
-    .btn:hover {
-      background: var(--accent-hover);
-    }
-
-    .terms {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 28px;
-      border: 1px solid #334155;
-      margin-top: 20px;
-    }
-
-    .terms ul {
-      padding-left: 20px;
-      color: #cbd5e1;
-    }
-
-    .terms li {
+    .panel h3 {
+      font-size: 1.1rem;
+      font-weight: 900;
+      text-transform: uppercase;
       margin-bottom: 10px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 6px;
     }
 
-    .contact {
+    .panel p {
+      font-size: 0.94rem;
+      color: #262626;
+    }
+
+    /* Contact Box */
+    .contact-box {
+      background: var(--ink);
+      color: var(--paper);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 48px 28px;
       text-align: center;
-      padding: 50px 20px;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: #d4d4d4;
+      max-width: 520px;
+      margin: 0 auto 28px;
+      font-size: 1rem;
+    }
+
+    .contact-box .btn {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+      box-shadow: 4px 4px 0px #525252;
+    }
+
+    .contact-box .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #737373;
     }
 
     footer {
       text-align: center;
+      padding: 36px 20px 48px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--muted);
-      font-size: 0.9rem;
-      padding: 20px 0 40px;
-      border-top: 1px solid #1e293b;
-      margin-top: 20px;
+    }
+
+    /* Smooth Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      header {
+        padding: 48px 0 36px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <header>
-      <h1>Video Promotion by whoisraiju</h1>
-      <p>Professionelle Promotion für deine Songs, Produkte, Kanäle oder Projekte – schnell, transparent und mit echter Reichweite.</p>
+  <nav>
+    <div class="nav-inner">
+      <a href="#top" class="brand">WHOISRAIJU</a>
+      <div class="nav-links">
+        <a href="#packages">Packages</a>
+        <a href="#terms">Terms</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" id="top">
+    <header class="reveal active">
+      <div class="badge">Video Promotion &amp; Editing</div>
+      <h1>Promote Your<br />Content Properly.</h1>
+      <p>High-effort video promotions for games, audio tracks, brands, and creators. Tailored editing, clean visuals, and transparent terms.</p>
+      <div class="hero-actions">
+        <a href="#packages" class="btn btn-primary">View Packages</a>
+        <a href="#contact" class="btn btn-outline">Contact First</a>
+      </div>
     </header>
 
-    <section id="preise">
-      <h2>Promotion-Pakete & Preise</h2>
+    <div class="notice-bar reveal">
+      <div><strong>Important Notice:</strong> Always reach out before sending any payment. I must confirm and accept your project first.</div>
+      <a href="mailto:whoisraiju@gmail.com" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.8rem;">Request Approval</a>
+    </div>
+
+    <section id="packages">
+      <div class="section-header reveal">
+        <h2>01 / Packages</h2>
+        <div class="section-line"></div>
+      </div>
+
       <div class="pricing-grid">
-        <div class="card">
+        <div class="card reveal">
           <div>
             <h3>Basic Promo</h3>
-            <div class="price">15 €</div>
+            <div class="price">15€ <span>/ campaign</span></div>
             <ul>
-              <li>1x Story-Post (24 Stunden)</li>
-              <li>Verlinkung deines Profils/Links</li>
-              <li>Kurzer Call-to-Action</li>
+              <li>1x Story Post (24 Hours)</li>
+              <li>Direct Profile / Link Tag</li>
+              <li>Short Call-to-Action (CTA)</li>
             </ul>
           </div>
-          <a href="#kontakt" class="btn">Jetzt anfragen</a>
+          <a href="mailto:whoisraiju@gmail.com?subject=Basic%20Promo%20(15%20EUR)" class="btn btn-outline">Request Basic</a>
         </div>
 
-        <div class="card featured">
+        <div class="card featured reveal">
+          <div class="tag-popular">Most Popular</div>
           <div>
             <h3>Standard Promo</h3>
-            <div class="price">35 €</div>
+            <div class="price">35€ <span>/ campaign</span></div>
             <ul>
-              <li>1x Feed-Video / Reel / TikTok</li>
-              <li>1x Story-Repush (24 Stunden)</li>
-              <li>Markierung & Link in der Bio (24h)</li>
-              <li>Upload innerhalb von 48 Stunden</li>
+              <li>1x Dedicated Feed Video / Reel / TikTok</li>
+              <li>Custom Editing &amp; Visuals Matching Your Style</li>
+              <li>1x Story Repush (24 Hours)</li>
+              <li>Link in Bio (24 Hours)</li>
+              <li>Delivery within 48 Hours</li>
             </ul>
           </div>
-          <a href="#kontakt" class="btn">Beliebtestes Paket</a>
+          <a href="mailto:whoisraiju@gmail.com?subject=Standard%20Promo%20(35%20EUR)" class="btn">Request Standard</a>
         </div>
 
-        <div class="card">
+        <div class="card reveal">
           <div>
-            <h3>Premium Paket</h3>
-            <div class="price">60 €</div>
+            <h3>Premium Package</h3>
+            <div class="price">60€ <span>/ campaign</span></div>
             <ul>
-              <li>2x Feed-Videos / Reels / TikToks</li>
-              <li>3x Story-Posts an verschiedenen Tagen</li>
-              <li>Link in der Bio für 7 Tage</li>
-              <li>Individuelle Anpassung an deine Zielgruppe</li>
+              <li>2x Dedicated Feed Videos / Reels / TikToks</li>
+              <li>3x Story Posts (spread across days)</li>
+              <li>Link in Bio (7 Days)</li>
+              <li>Tailored Concept &amp; Priority Scheduling</li>
             </ul>
           </div>
-          <a href="#kontakt" class="btn">Jetzt anfragen</a>
+          <a href="mailto:whoisraiju@gmail.com?subject=Premium%20Package%20(60%20EUR)" class="btn btn-outline">Request Premium</a>
         </div>
       </div>
     </section>
 
-    <section id="bedingungen">
-      <h2>Bedingungen & Ablauf</h2>
-      <div class="terms">
-        <ul>
-          <li><strong>Bezahlung:</strong> Die Zahlung erfolgt im Voraus (z. B. per PayPal oder Überweisung). Erst nach Zahlungseingang wird die Promotion gestartet.</li>
-          <li><strong>Material:</strong> Du stellst das fertige Video/Bild sowie deinen gewünschten Text und Link bereit (oder wir stimmen es vorher ab).</li>
-          <li><strong>Inhalte:</strong> Keine illegalen, betrügerischen oder beleidigenden Inhalte. Ich behalte mir vor, Anfragen ohne Angabe von Gründen abzulehnen.</li>
-          <li><strong>Reichweite:</strong> Die genannten Formate werden wie vereinbart veröffentlicht. Eine bestimmte Anzahl an Klicks, Followern oder Verkäufen kann jedoch nicht garantiert werden.</li>
-          <li><strong>Rückerstattung:</strong> Sobald die Promotion veröffentlicht wurde, ist eine Rückerstattung ausgeschlossen.</li>
-        </ul>
+    <section id="terms">
+      <div class="section-header reveal">
+        <h2>02 / Terms &amp; Guidelines</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="terms-grid">
+        <div class="panel reveal">
+          <div class="panel-num">Rule 01</div>
+          <h3>Communication First</h3>
+          <p>Contact me via email before sending anything. I do not accept surprise payments or unsolicited commissions without prior approval.</p>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel-num">Rule 02</div>
+          <h3>Payment &amp; Refunds</h3>
+          <p>Full payment is required upfront before production begins (e.g., PayPal). All payments are final and non-refundable once confirmed.</p>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel-num">Rule 03</div>
+          <h3>Performance &amp; Reach</h3>
+          <p>Every video is edited with care and quality. Reach naturally depends on timing, trends, and the project itself, so exact view counts cannot be guaranteed.</p>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel-num">Rule 04</div>
+          <h3>Right to Decline</h3>
+          <p>I reserve the right to decline any promotion that does not align with my content style or audience. No payment will be accepted if declined.</p>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel-num">Rule 05</div>
+          <h3>Content Permissions</h3>
+          <p>If you repost a promotional video I created, clear credit must be given. Do not edit, re-upload, or reuse my content elsewhere without permission.</p>
+        </div>
       </div>
     </section>
 
-    <section id="kontakt" class="contact">
-      <h2>Bereit für deine Promo?</h2>
-      <p style="color: var(--muted); margin-bottom: 20px;">Schreib mir einfach eine Nachricht mit deinem gewünschten Paket.</p>
-      <!-- Hier deinen echten Link eintragen, z.B. mailto:deine@email.de oder https://instagram.com/deinname -->
-      <a href="mailto:deine-email@beispiel.de" class="btn">Per E-Mail anfragen</a>
+    <section id="contact" class="reveal">
+      <div class="contact-box">
+        <h2>Ready to Collaborate?</h2>
+        <p>Send a message with your project link, preferred package, and any key details. I will reply as soon as possible to confirm availability.</p>
+        <a href="mailto:whoisraiju@gmail.com?subject=Video%20Promotion%20Inquiry" class="btn">Email: whoisraiju@gmail.com</a>
+      </div>
     </section>
 
     <footer>
-      <p>&copy; 2026 whoisraiju – Alle Rechte vorbehalten.</p>
+      &copy; 2026 whoisraiju — All Rights Reserved.
     </footer>
   </div>
 
+  <script>
+    // Smooth scroll-reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => {
+      observer.observe(el);
+    });
+  </script>
 </body>
 </html>
